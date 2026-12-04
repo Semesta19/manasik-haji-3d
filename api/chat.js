@@ -25,10 +25,10 @@ export default async function handler(req, res) {
 
     let systemPrompt = "";
     let userPrompt = text;
-    let maxTokens = 300;
+    let maxTokens = 550;
 
     if (mode === 'quiz') {
-        systemPrompt = `Kamu adalah pembuat soal PAI profesional untuk guru. Buatkan 3 soal pilihan ganda (A, B, C, D) tentang tahapan manasik haji yang diminta. Balas HANYA dengan format JSON valid tanpa markdown \`\`\`json, dengan struktur persis seperti ini:
+        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Gunakan bahasa Indonesia yang santun dan mudah dipahami siswa. Jika ditanya hukum/tata cara, jawab singkat maksimal 3 kalimat. Namun, jika diminta bacaan doa/niat, tuliskan lengkap: Teks Arab berharakat, Latin, dan artinya.${referensiTeks}`;
 {
   "questions": [
     {

@@ -1834,7 +1834,9 @@ $('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),700);
         msgDiv.style.padding = '12px';
         msgDiv.style.borderRadius = '12px';
         msgDiv.style.maxWidth = '85%';
-        msgDiv.style.lineHeight = '1.5';
+        msgDiv.style.lineHeight = '1.65';
+        msgDiv.style.fontSize = '15px';
+        msgDiv.dir = 'auto'; // Otomatis meratakan kanan-kiri jika AI membalas dengan huruf Arab
         msgDiv.style.boxShadow = '0 2px 5px rgba(0,0,0,0.03)';
         
         if (sender === 'user') {
