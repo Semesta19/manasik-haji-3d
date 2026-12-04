@@ -6,21 +6,47 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const { text } = req.body;
-    // Mengambil API Key Netra dari Vercel Environment Variables
+    const { text, mode, topic } = req.body;
     const apiKey = process.env.NETRA_API_KEY; 
 
-    // Membaca isi buku Kemenag dari file kemenag.txt
     let bukuKemenag = "";
     try {
         const filePath = path.join(process.cwd(), 'api', 'kemenag.txt');
-        bukuKemenag = fs.readFileSync(filePath, 'utf8');
+        if (fs.existsSync(filePath)) {
+            bukuKemenag = fs.readFileSync(filePath, 'utf8');
+        }
     } catch (error) {
-        console.error("Gagal membaca buku Kemenag:", error);
+        console.error("Info buku Kemenag:", error.message);
+    }
+
+    const referensiTeks = bukuKemenag 
+        ? `\n\nPENTING: Gunakan HANYA referensi Buku Panduan Resmi Kemenag berikut:\n${bukuKemenag}` 
+        : `\n\nGunakan tuntunan manasik haji resmi Kementerian Agama RI yang akurat secara fiqih.`;
+
+    let systemPrompt = "";
+    let userPrompt = text;
+    let maxTokens = 300;
+
+    if (mode === 'quiz') {
+        systemPrompt = `Kamu adalah pembuat soal PAI profesional untuk guru. Buatkan 3 soal pilihan ganda (A, B, C, D) tentang tahapan manasik haji yang diminta. Balas HANYA dengan format JSON valid tanpa markdown \`\`\`json, dengan struktur persis seperti ini:
+{
+  "questions": [
+    {
+      "q": "Pertanyaan singkat dan jelas?",
+      "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+      "answer": 0,
+      "explain": "Penjelasan singkat 1 kalimat mengapa jawaban ini benar."
+    }
+  ]
+}
+Catatan: "answer" adalah indeks jawaban benar (0 untuk A, 1 untuk B, 2 untuk C, 3 untuk D).${referensiTeks}`;
+        userPrompt = `Buatkan 3 soal pilihan ganda untuk siswa sekolah tentang tahapan haji: ${topic}`;
+        maxTokens = 750;
+    } else {
+        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Jawab maksimal 3 kalimat, gunakan bahasa Indonesia yang santun dan mudah dipahami siswa.${referensiTeks}`;
     }
 
     try {
-        // Menggunakan Base URL Netra Runtime
         const response = await fetch('https://api.netraruntime.com/v1/chat/completions', {
             method: 'POST',
             headers: { 
@@ -30,22 +56,14 @@ export default async function handler(req, res) {
             body: JSON.stringify({
                 model: "deepseek/deepseek-v4.1-flash",
                 messages: [
-                    { 
-                        role: "system", 
-                        content: `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Jawab maksimal 3 kalimat, gunakan bahasa Indonesia yang santun dan mudah dipahami siswa.\n\nPENTING: Kamu WAJIB menjawab HANYA berdasarkan referensi Buku Panduan Resmi Kemenag berikut ini. Jangan pernah mengarang hukum fiqih di luar teks ini:\n\n${bukuKemenag}` 
-                    },
-                    { 
-                        role: "user", 
-                        content: text 
-                    }
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: userPrompt }
                 ],
-                max_tokens: 300 // Dibatasi agar hemat saldo $10 sesuai saran Netra
+                max_tokens: maxTokens
             })
         });
         
         const data = await response.json();
-        
-        // Format balasan OpenAI/Netra berbeda dengan Gemini
         const aiText = data.choices[0].message.content;
         
         res.status(200).json({ candidates: [{ content: { parts: [{ text: aiText }] } }] });

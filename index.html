@@ -1623,26 +1623,43 @@ document.querySelector('.detail').addEventListener('click',e=>{if(!e.target.clos
 $('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),700);
 </script>
 <!-- ================================================== -->
-<!-- WIDGET AI MUTAWWIF -->
+<!-- WIDGET AI MUTAWWIF & GENERATOR KUIS KELAS -->
 <!-- ================================================== -->
-<button id="chat-toggle" style="position: fixed; bottom: 30px; right: 30px; z-index: 9999; padding: 14px 24px; border-radius: 30px; background: #e07a5f; color: white; border: none; cursor: pointer; font-family: sans-serif; font-weight: bold; box-shadow: 0 4px 15px rgba(224, 122, 95, 0.4); transition: transform 0.2s;">
-    💬 Tanya AI Mutawwif
-</button>
+<div style="position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+    <button id="quiz-toggle" style="padding: 14px 20px; border-radius: 30px; background: #81b29a; color: white; border: none; cursor: pointer; font-family: sans-serif; font-weight: bold; box-shadow: 0 4px 15px rgba(129, 178, 154, 0.4); transition: transform 0.2s;">
+        📝 Kuis Tahap Ini
+    </button>
+    <button id="chat-toggle" style="padding: 14px 20px; border-radius: 30px; background: #e07a5f; color: white; border: none; cursor: pointer; font-family: sans-serif; font-weight: bold; box-shadow: 0 4px 15px rgba(224, 122, 95, 0.4); transition: transform 0.2s;">
+        💬 Tanya AI Mutawwif
+    </button>
+</div>
 
-<div id="chat-box" style="display: none; position: fixed; bottom: 90px; right: 30px; width: 340px; height: 450px; background: rgba(253, 248, 245, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.6); border-radius: 20px; z-index: 9999; flex-direction: column; font-family: sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,0.1); overflow: hidden;">
-    <div style="padding: 16px; background: rgba(224, 122, 95, 0.9); color: white; font-weight: bold; text-align: center;">
+<!-- Jendela Kotak Chat -->
+<div id="chat-box" style="display: none; position: fixed; bottom: 90px; right: 30px; width: 340px; height: 450px; background: rgba(253, 248, 245, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.6); border-radius: 20px; z-index: 9999; flex-direction: column; font-family: sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,0.15); overflow: hidden;">
+    <div style="padding: 16px; background: rgba(224, 122, 95, 0.95); color: white; font-weight: bold; text-align: center;">
         Asisten AI Mutawwif
     </div>
     <div id="chat-messages" style="flex: 1; padding: 16px; overflow-y: auto; font-size: 14px; display: flex; flex-direction: column; gap: 12px;">
-    <div style="background: white; color: #333; padding: 12px; border-radius: 12px; border-bottom-left-radius: 2px; align-self: flex-start; max-width: 85%; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-    Assalamu'alaikum. Saya AI Mutawwif. Ada yang ingin ditanyakan seputar manasik haji?
-</div>
+        <div style="background: white; color: #333; padding: 12px; border-radius: 12px; border-bottom-left-radius: 2px; align-self: flex-start; max-width: 85%; box-shadow: 0 2px 5px rgba(0,0,0,0.04);">
+            Assalamu'alaikum. Saya AI Mutawwif. Ada yang ingin ditanyakan seputar manasik haji?
+        </div>
     </div>
-    <div style="padding: 12px; border-top: 1px solid rgba(255,255,255,0.5); display: flex; gap: 8px; background: rgba(255,255,255,0.4);">
-        <input type="text" id="chat-input" placeholder="Ketik pertanyaan di sini..." style="flex: 1; padding: 12px; border: 1px solid rgba(224, 122, 95, 0.3); border-radius: 12px; outline: none; background: rgba(255,255,255,0.9); color: #333; font-family: sans-serif;">
+    <div style="padding: 12px; border-top: 1px solid rgba(255,255,255,0.5); display: flex; gap: 8px; background: rgba(255,255,255,0.5);">
+        <input type="text" id="chat-input" placeholder="Ketik pertanyaan di sini..." style="flex: 1; padding: 12px; border: 1px solid rgba(224, 122, 95, 0.3); border-radius: 12px; outline: none; background: rgba(255,255,255,0.95); color: #333; font-family: sans-serif;">
         <button id="chat-send" style="padding: 12px 18px; background: #81b29a; color: white; font-weight: bold; border: none; border-radius: 12px; cursor: pointer;">
             Kirim
         </button>
+    </div>
+</div>
+
+<!-- Jendela Generator Kuis -->
+<div id="quiz-box" style="display: none; position: fixed; bottom: 90px; right: 30px; width: 380px; max-width: calc(100vw - 40px); max-height: 75vh; background: rgba(253, 248, 245, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.7); border-radius: 20px; z-index: 9999; flex-direction: column; font-family: sans-serif; color: #333; box-shadow: 0 12px 40px rgba(0,0,0,0.18); overflow: hidden;">
+    <div style="padding: 15px 18px; background: #81b29a; color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+        <span id="quiz-header-title">Kuis Interaktif Kelas</span>
+        <button id="quiz-regen" style="background: rgba(255,255,255,0.25); border: none; color: white; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer;">↻ Buat Soal Baru</button>
+    </div>
+    <div id="quiz-content" style="flex: 1; padding: 16px; overflow-y: auto; font-size: 13.5px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="text-align: center; padding: 20px; color: #666;">Klik tombol di atas untuk membuat kuis otomatis sesuai tahap 3D yang sedang aktif.</div>
     </div>
 </div>
 
@@ -1653,11 +1670,138 @@ $('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),700);
     const chatSend = document.getElementById('chat-send');
     const chatMessages = document.getElementById('chat-messages');
 
+    const quizToggleBtn = document.getElementById('quiz-toggle');
+    const quizBox = document.getElementById('quiz-box');
+    const quizContent = document.getElementById('quiz-content');
+    const quizRegenBtn = document.getElementById('quiz-regen');
+    const quizHeaderTitle = document.getElementById('quiz-header-title');
+
+    let lastQuizTopic = '';
+
+    // Toggle Chat Box
     toggleBtn.addEventListener('click', () => {
+        quizBox.style.display = 'none';
         chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
-        if(chatBox.style.display === 'flex') chatInput.focus();
+        if (chatBox.style.display === 'flex') chatInput.focus();
     });
 
+    // Toggle Quiz Box
+    quizToggleBtn.addEventListener('click', () => {
+        chatBox.style.display = 'none';
+        const isOpening = quizBox.style.display === 'none';
+        quizBox.style.display = isOpening ? 'flex' : 'none';
+        
+        if (isOpening) {
+            const currentTopic = document.getElementById('title')?.innerText || 'Manasik Haji';
+            if (currentTopic !== lastQuizTopic) {
+                generateQuiz(currentTopic);
+            }
+        }
+    });
+
+    quizRegenBtn.addEventListener('click', () => {
+        const currentTopic = document.getElementById('title')?.innerText || 'Manasik Haji';
+        generateQuiz(currentTopic);
+    });
+
+    async function generateQuiz(topic) {
+        lastQuizTopic = topic;
+        quizHeaderTitle.innerText = `Kuis: ${topic}`;
+        quizContent.innerHTML = `<div style="text-align: center; padding: 30px 10px; color: #555;">⏳ AI sedang menyusun 3 soal pilihan ganda untuk tahap <b>${topic}</b>...</div>`;
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'quiz', topic: topic })
+            });
+
+            const data = await response.json();
+            let rawText = data.candidates[0].content.parts[0].text;
+            // Bersihkan jika AI menyertakan backtick markdown
+            rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+            const parsed = JSON.parse(rawText);
+
+            renderQuiz(parsed.questions);
+        } catch (error) {
+            quizContent.innerHTML = `<div style="text-align: center; padding: 20px; color: #c0392b;">Gagal menyusun soal. Silakan klik tombol <b>Buat Soal Baru</b> di kanan atas.</div>`;
+        }
+    }
+
+    function renderQuiz(questions) {
+        quizContent.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        questions.forEach((item, qIdx) => {
+            const card = document.createElement('div');
+            card.style.background = 'white';
+            card.style.padding = '14px';
+            card.style.borderRadius = '14px';
+            card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+
+            const qTitle = document.createElement('div');
+            qTitle.style.fontWeight = 'bold';
+            qTitle.style.marginBottom = '10px';
+            qTitle.style.color = '#222';
+            qTitle.innerText = `${qIdx + 1}. ${item.q}`;
+            card.appendChild(qTitle);
+
+            const explainBox = document.createElement('div');
+            explainBox.style.display = 'none';
+            explainBox.style.marginTop = '10px';
+            explainBox.style.padding = '8px 10px';
+            explainBox.style.borderRadius = '8px';
+            explainBox.style.fontSize = '12.5px';
+            explainBox.style.background = '#f4f6f5';
+            explainBox.style.color = '#2d3436';
+            explainBox.innerText = `💡 ${item.explain}`;
+
+            const optButtons = [];
+
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.style.display = 'block';
+                btn.style.width = '100%';
+                btn.style.textAlign = 'left';
+                btn.style.padding = '9px 12px';
+                btn.style.marginBottom = '6px';
+                btn.style.borderRadius = '10px';
+                btn.style.border = '1px solid #ddd';
+                btn.style.background = '#fafafa';
+                btn.style.color = '#333';
+                btn.style.fontSize = '13px';
+                btn.style.cursor = 'pointer';
+                btn.style.transition = '0.2s';
+                btn.innerText = `${letters[oIdx]}. ${optText}`;
+
+                btn.addEventListener('click', () => {
+                    // Kunci semua tombol pada soal ini setelah dijawab
+                    optButtons.forEach((b, idx) => {
+                        b.disabled = true;
+                        if (idx === item.answer) {
+                            b.style.background = '#d4edda';
+                            b.style.borderColor = '#28a745';
+                            b.style.color = '#155724';
+                            b.style.fontWeight = 'bold';
+                        } else if (idx === oIdx && oIdx !== item.answer) {
+                            b.style.background = '#f8d7da';
+                            b.style.borderColor = '#dc3545';
+                            b.style.color = '#721c24';
+                        }
+                    });
+                    explainBox.style.display = 'block';
+                });
+
+                optButtons.push(btn);
+                card.appendChild(btn);
+            });
+
+            card.appendChild(explainBox);
+            quizContent.appendChild(card);
+        });
+    }
+
+    // Logika Chat Biasa
     async function sendMessage() {
         const text = chatInput.value.trim();
         if (!text) return;
@@ -1668,11 +1812,11 @@ $('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),700);
         const loadingId = addMessage('Sedang mencari jawaban...', 'ai');
 
         try {
-            // Memanggil file chat.js di server Vercel, bukan langsung ke Google
+            const currentTopic = document.getElementById('title')?.innerText || '';
             const response = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: text })
+                body: JSON.stringify({ mode: 'chat', text: `[Konteks tahap 3D saat ini: ${currentTopic}] Pertanyaan: ${text}` })
             });
             
             const data = await response.json();
@@ -1691,10 +1835,10 @@ $('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),700);
         msgDiv.style.borderRadius = '12px';
         msgDiv.style.maxWidth = '85%';
         msgDiv.style.lineHeight = '1.5';
-        msgDiv.style.boxShadow = '0 2px 5px rgba(0,0,0,0.02)';
+        msgDiv.style.boxShadow = '0 2px 5px rgba(0,0,0,0.03)';
         
         if (sender === 'user') {
-            msgDiv.style.background = 'rgba(244, 162, 97, 0.2)';
+            msgDiv.style.background = 'rgba(244, 162, 97, 0.25)';
             msgDiv.style.color = '#333333';
             msgDiv.style.alignSelf = 'flex-end';
             msgDiv.style.borderBottomRightRadius = '2px';
