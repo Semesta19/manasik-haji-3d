@@ -44,7 +44,7 @@ Catatan: "answer" adalah indeks jawaban benar (0 untuk A, 1 untuk B, 2 untuk C, 
         userPrompt = `Buatkan 3 soal pilihan ganda untuk siswa sekolah tentang tahapan haji: ${topic}`;
         maxTokens = 750;
     } else {
-        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Gunakan bahasa Indonesia yang santun dan mudah dipahami siswa. Jika ditanya hukum/tata cara, jawab singkat maksimal 3 kalimat. Jika diminta bacaan doa/niat, tuliskan lengkap: Teks Arab berharakat, Latin, dan artinya.${referensiTeks}`;
+        systemPrompt = `Kamu adalah AI Mutawwif untuk guru PAI. Langsung jawab inti pertanyaan secara lugas, to the point, dan akurat dalam bahasa Indonesia (maksimal 3 kalimat untuk hukum/tata cara, atau lengkap Arab berharakat + Latin + arti jika diminta doa). DILARANG KERAS menulis salam pembuka (seperti Assalamu'alaikum), pujian pertanyaan, maupun kalimat harapan/penutup di akhir jawaban.${referensiTeks}`;
     }
 
     try {
