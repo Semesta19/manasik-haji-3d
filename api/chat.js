@@ -13,22 +13,23 @@ export default async function handler(req, res) {
     try {
         const filePath = path.join(process.cwd(), 'api', 'kemenag.txt');
         if (fs.existsSync(filePath)) {
-            bukuKemenag = fs.readFileSync(filePath, 'utf8');
+            // Batasi maksimal 15.000 karakter agar aman dari batas token & timeout
+            bukuKemenag = fs.readFileSync(filePath, 'utf8').slice(0, 15000);
         }
     } catch (error) {
         console.error("Info buku Kemenag:", error.message);
     }
 
     const referensiTeks = bukuKemenag 
-        ? `\n\nPENTING: Gunakan HANYA referensi Buku Panduan Resmi Kemenag berikut:\n${bukuKemenag}` 
+        ? `\n\nGunakan referensi Panduan Kemenag berikut:\n${bukuKemenag}` 
         : `\n\nGunakan tuntunan manasik haji resmi Kementerian Agama RI yang akurat secara fiqih.`;
 
     let systemPrompt = "";
-    let userPrompt = text;
+    let userPrompt = text || "Halo";
     let maxTokens = 550;
 
     if (mode === 'quiz') {
-        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Gunakan bahasa Indonesia yang santun dan mudah dipahami siswa. Jika ditanya hukum/tata cara, jawab singkat maksimal 3 kalimat. Namun, jika diminta bacaan doa/niat, tuliskan lengkap: Teks Arab berharakat, Latin, dan artinya.${referensiTeks}`;
+        systemPrompt = `Kamu adalah pembuat soal PAI profesional untuk guru. Buatkan 3 soal pilihan ganda (A, B, C, D) tentang tahapan manasik haji yang diminta. Balas HANYA dengan format JSON valid tanpa markdown, dengan struktur persis seperti ini:
 {
   "questions": [
     {
@@ -43,7 +44,7 @@ Catatan: "answer" adalah indeks jawaban benar (0 untuk A, 1 untuk B, 2 untuk C, 
         userPrompt = `Buatkan 3 soal pilihan ganda untuk siswa sekolah tentang tahapan haji: ${topic}`;
         maxTokens = 750;
     } else {
-        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Jawab maksimal 3 kalimat, gunakan bahasa Indonesia yang santun dan mudah dipahami siswa.${referensiTeks}`;
+        systemPrompt = `Kamu adalah AI Mutawwif, asisten interaktif untuk membantu guru PAI menjawab pertanyaan siswa tentang haji. Gunakan bahasa Indonesia yang santun dan mudah dipahami siswa. Jika ditanya hukum/tata cara, jawab singkat maksimal 3 kalimat. Jika diminta bacaan doa/niat, tuliskan lengkap: Teks Arab berharakat, Latin, dan artinya.${referensiTeks}`;
     }
 
     try {
@@ -64,10 +65,16 @@ Catatan: "answer" adalah indeks jawaban benar (0 untuk A, 1 untuk B, 2 untuk C, 
         });
         
         const data = await response.json();
-        const aiText = data.choices[0].message.content;
         
+        if (!response.ok || !data.choices) {
+            console.error("Netra API Error:", JSON.stringify(data));
+            return res.status(500).json({ error: data.error?.message || 'Error dari API Netra' });
+        }
+
+        const aiText = data.choices[0].message.content;
         res.status(200).json({ candidates: [{ content: { parts: [{ text: aiText }] } }] });
     } catch (error) {
+        console.error("Server Error:", error);
         res.status(500).json({ error: 'Terjadi kesalahan koneksi ke Netra Runtime' });
     }
 }
